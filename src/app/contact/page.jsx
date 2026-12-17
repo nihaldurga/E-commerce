@@ -1,3 +1,5 @@
+import { WHATSAPP_NUMBER } from "@/lib/constants";
+
 export default function ContactPage() {
   return (
     <div className="max-w-5xl mx-auto p-10">
@@ -14,7 +16,7 @@ export default function ContactPage() {
           <p>📍 Your Shop Address</p>
 
           <p className="mt-4">
-            📞 +91 9490583898
+            📞 +{WHATSAPP_NUMBER}
           </p>
 
           <p className="mt-4">
@@ -24,7 +26,7 @@ export default function ContactPage() {
 
         <div>
           <a
-            href="https://wa.me/919490583898"
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
             className="
@@ -41,7 +43,7 @@ export default function ContactPage() {
           </a>
 
           <a
-            href="tel:+919490583898"
+            href={`tel:+${WHATSAPP_NUMBER}`}
             className="
               block
               bg-orange-600

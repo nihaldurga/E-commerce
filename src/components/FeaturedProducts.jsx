@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function FeaturedProducts() {
   return (
    <section className="py-20 bg-gray-100">
@@ -19,17 +21,13 @@ export default function FeaturedProducts() {
           key={item}
           className="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition"
         >
-          <img
-            src={`/products/${item.toLowerCase()}.jpg`}
-            alt={item}
-            className="h-56 w-full object-cover"
-          />
+          <div className="flex h-56 items-center justify-center bg-gradient-to-br from-orange-500/20 to-zinc-900 text-2xl font-bold text-zinc-500">
+            {item}
+          </div>
 
           <div className="p-5">
             <h3 className="text-xl font-bold">{item}</h3>
-            <button className="mt-4 text-orange-500 font-semibold">
-              View Details →
-            </button>
+            <Link href={`/products?category=${item}`} className="mt-4 inline-block font-semibold text-orange-500">View products →</Link>
           </div>
         </div>
       ))}

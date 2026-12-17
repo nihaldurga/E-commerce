@@ -1,3 +1,5 @@
+import { WHATSAPP_NUMBER } from "@/lib/constants";
+
 export default function Contact() {
   return (
     <section
@@ -22,7 +24,7 @@ export default function Contact() {
           </p>
 
           <p>
-            +91 9490583898
+            +{WHATSAPP_NUMBER}
           </p>
 
         </div>

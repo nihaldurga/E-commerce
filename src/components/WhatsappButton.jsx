@@ -1,7 +1,9 @@
+import { WHATSAPP_NUMBER } from "@/lib/constants";
+
 export default function WhatsappButton() {
   return (
     <a
-      href="https://wa.me/919490583898"
+      href={`https://wa.me/${WHATSAPP_NUMBER}`}
       target="_blank"
       rel="noopener noreferrer"
       className="

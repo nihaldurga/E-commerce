@@ -1,12 +1,5 @@
 import Link from "next/link";
-
-const products = [
-  "Hardware",
-  "Electrical",
-  "Plumbing",
-  "Sanitary",
-  "Paints",
-];
+import { PRODUCT_CATEGORIES } from "@/lib/constants";
 
 export default function Products() {
   return (
@@ -22,7 +15,7 @@ export default function Products() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-          {products.map((item) => (
+          {PRODUCT_CATEGORIES.map((item) => (
             <Link
               key={item}
               href={`/products?category=${item}`}

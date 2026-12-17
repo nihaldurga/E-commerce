@@ -1,11 +1,5 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error("MONGODB_URI is missing");
-}
-
 let cached = global.mongoose;
 
 if (!cached) {
@@ -16,21 +10,26 @@ if (!cached) {
 }
 
 export async function connectDB() {
+  const mongoUri = process.env.MONGODB_URI;
+
+  if (!mongoUri) {
+    throw new Error("MONGODB_URI is missing. Add it to your environment before using the database.");
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
 
-  console.log(
-    "Mongo URI:",
-    MONGODB_URI.substring(0, 20)
-  );
-
   if (!cached.promise) {
-    cached.promise =
-      mongoose.connect(MONGODB_URI);
+    cached.promise = mongoose.connect(mongoUri);
   }
 
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (error) {
+    cached.promise = null;
+    throw error;
+  }
 
   return cached.conn;
 }

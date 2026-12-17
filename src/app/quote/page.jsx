@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WHATSAPP_NUMBER } from "@/lib/constants";
 
 export default function QuotePage() {
   const [form, setForm] = useState({
@@ -23,7 +24,7 @@ Requirement:
 ${form.requirement}`;
 
     window.open(
-      `https://wa.me/919550511020?text=${encodeURIComponent(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
         message
       )}`,
       "_blank"
