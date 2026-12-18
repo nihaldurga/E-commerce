@@ -13,6 +13,8 @@ Customers can browse as guests, manage a local cart, create an account only at c
 - Quantity controls, GST calculation, stock validation, and cart empty states
 - MongoDB order persistence with item snapshots, delivery details, status, and timestamps
 - WhatsApp order confirmation link for the store owner
+- Manual QR/UPI payment with an admin-uploaded QR code, optional transaction reference, and optional receipt-slip upload
+- Cash on Delivery (COD) with admin payment-verification controls
 - Customer order history and delivery-status tracking
 - Protected admin dashboard for product CRUD and order-status updates
 - Product image URLs, image previews, and local image upload fallback (PNG/JPEG/WebP/GIF, maximum 3 MB)
@@ -85,6 +87,7 @@ npm run start    # Run the production server after building
 | `/admin` | Protected product-creation dashboard |
 | `/admin/products` | Protected product management |
 | `/admin/orders` | Protected incoming-order management |
+| `/admin/payment-settings` | Protected QR/UPI payment configuration |
 
 ## Data model
 
@@ -98,11 +101,21 @@ Users have a name, unique email address, scrypt password hash, and role (`user` 
 
 ### Order
 
-Each order stores a unique order number, customer reference, item snapshots, delivery address, subtotal, GST, total, and a status:
+Each order stores a unique order number, customer reference, item snapshots, delivery address, subtotal, GST, total, delivery status, and payment details. Customers can choose Cash on Delivery or QR/UPI payment. QR customers can optionally submit a payer name, transaction reference, and payment-receipt image for admin verification.
 
 `Pending` → `Confirmed` → `Packed` → `Delivered`
 
 Orders can also be marked `Cancelled`.
+
+## Manual QR/UPI and COD payments
+
+1. Sign in as an administrator and open `/admin/payment-settings`.
+2. Upload the store UPI QR image (or provide its image URL), add the optional UPI ID and payment instructions, then save.
+3. Customers can now choose **QR / UPI payment** or **Cash on Delivery** during checkout.
+4. For QR payments, customers may add their transaction reference and payment receipt/slip before placing the order.
+5. In `/admin/orders`, verify the uploaded payment details and set the payment status to `Verified` or `Rejected`.
+
+The WhatsApp confirmation link includes order items, total, delivery details, payment method, payment status, and any customer-provided payment reference. Receipt images remain visible in the protected admin dashboard rather than being sent as WhatsApp attachments.
 
 ## Deploying to Vercel
 

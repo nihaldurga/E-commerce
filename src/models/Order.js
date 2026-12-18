@@ -24,12 +24,29 @@ const ShippingSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const PaymentSchema = new mongoose.Schema(
+  {
+    method: { type: String, enum: ["COD", "QR"], required: true },
+    status: {
+      type: String,
+      enum: ["Cash on delivery", "Awaiting payment", "Payment submitted", "Verified", "Rejected"],
+      required: true,
+      index: true,
+    },
+    payerName: { type: String, default: "" },
+    reference: { type: String, default: "" },
+    receiptImage: { type: String, default: "" },
+  },
+  { _id: false }
+);
+
 const OrderSchema = new mongoose.Schema(
   {
     orderNumber: { type: String, required: true, unique: true, index: true },
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     items: { type: [OrderItemSchema], required: true },
     shipping: { type: ShippingSchema, required: true },
+    payment: { type: PaymentSchema, required: true },
     subtotal: { type: Number, required: true, min: 0 },
     tax: { type: Number, required: true, min: 0 },
     total: { type: Number, required: true, min: 0 },

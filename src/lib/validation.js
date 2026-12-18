@@ -1,4 +1,4 @@
-import { ORDER_STATUSES, PRODUCT_CATEGORIES } from "@/lib/constants";
+import { ORDER_STATUSES, PAYMENT_METHODS, PAYMENT_STATUSES, PRODUCT_CATEGORIES } from "@/lib/constants";
 
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
@@ -84,6 +84,37 @@ export function validateShipping(input) {
   return { value, errors };
 }
 
+export function validatePayment(input) {
+  const value = {
+    method: text(input.method),
+    payerName: text(input.payerName),
+    reference: text(input.reference),
+  };
+  const errors = {};
+  if (!PAYMENT_METHODS.includes(value.method)) errors.method = "Choose Cash on Delivery or QR payment.";
+  if (value.payerName.length > 100) errors.payerName = "Payer name is too long.";
+  if (value.reference.length > 120) errors.reference = "Payment reference is too long.";
+  const receipt = validateImageUrl(input.receiptImage);
+  if (receipt.error) errors.receiptImage = receipt.error;
+  value.receiptImage = receipt.value || "";
+  return { value, errors };
+}
+
+export function validatePaymentSettings(input) {
+  const value = { upiId: text(input.upiId), instructions: text(input.instructions) };
+  const errors = {};
+  if (value.upiId.length > 120) errors.upiId = "UPI ID is too long.";
+  if (value.instructions.length > 500) errors.instructions = "Instructions are too long.";
+  const image = validateImageUrl(input.upiQrImage);
+  if (image.error) errors.upiQrImage = image.error;
+  value.upiQrImage = image.value || "";
+  return { value, errors };
+}
+
 export function isOrderStatus(value) {
   return ORDER_STATUSES.includes(value);
+}
+
+export function isPaymentStatus(value) {
+  return PAYMENT_STATUSES.includes(value);
 }
