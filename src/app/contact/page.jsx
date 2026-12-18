@@ -13,14 +13,14 @@ export default function ContactPage() {
             Sri Durga Traders
           </h2>
 
-          <p>📍 Your Shop Address</p>
+          <p>📍 Fort Rd, opp. Three Temples, Fort Area / Kota, Vizianagaram, Andhra Pradesh 535002</p>
 
           <p className="mt-4">
-            📞 +{WHATSAPP_NUMBER}
+            📞 +91 9550511029
           </p>
 
           <p className="mt-4">
-            📧 info@sridurgatraders.com
+            📧 durganarayanarao123@gmail.com
           </p>
         </div>
 
